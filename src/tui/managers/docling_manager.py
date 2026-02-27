@@ -30,7 +30,7 @@ class DoclingManager:
             return
 
         self._process: Optional[subprocess.Popen] = None
-        self._port = 5001
+        self._port = 10201
         # Bind to all interfaces by default (can be overridden with DOCLING_BIND_HOST env var)
         self._host = os.getenv("DOCLING_BIND_HOST", "0.0.0.0")
         # Default workers for concurrent document processing (can be overridden with DOCLING_WORKERS env var)
@@ -223,7 +223,7 @@ class DoclingManager:
 
     async def start(
         self,
-        port: int = 5001,
+        port: int = 10201,
         host: str | None = None,
         enable_ui: bool = False,
         workers: int | None = None,
@@ -233,7 +233,7 @@ class DoclingManager:
 
         
         Args:
-            port: Port to listen on (default: 5001)
+            port: Port to listen on (default: 10201)
             host: Host to bind to (default: from env or 0.0.0.0)
             enable_ui: Enable Gradio UI (default: False)
             workers: Number of worker processes (default: from env or 1)

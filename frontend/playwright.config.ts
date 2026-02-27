@@ -5,7 +5,7 @@ import path from "path";
 // Load test environment variables
 dotenv.config({ path: path.resolve(__dirname, ".env.test") });
 
-const PORT = process.env.FRONTEND_PORT || 3000;
+const PORT = process.env.FRONTEND_PORT || 10200;
 
 export default defineConfig({
   testDir: "./tests",
@@ -15,7 +15,7 @@ export default defineConfig({
   workers: process.env.CI ? 1 : undefined,
   reporter: "html",
   timeout: 5 * 60 * 1000,
-  
+
   // Setup hook to run before all tests
 
   use: {
@@ -37,7 +37,7 @@ export default defineConfig({
     {
       command: "make backend ENV_FILE=frontend/.env.test",
       cwd: path.resolve(__dirname, ".."),
-      url: "http://127.0.0.1:8000/health", 
+      url: "http://127.0.0.1:10204/health",
       reuseExistingServer: !process.env.CI,
       stdout: "pipe",
       stderr: "pipe",
@@ -49,13 +49,13 @@ export default defineConfig({
 
         // OpenSearch connection
         OPENSEARCH_HOST: process.env.OPENSEARCH_HOST || "localhost",
-        OPENSEARCH_PORT: process.env.OPENSEARCH_PORT || "9200",
+        OPENSEARCH_PORT: process.env.OPENSEARCH_PORT || "10205",
         OPENSEARCH_USERNAME: process.env.OPENSEARCH_USERNAME || "admin",
         OPENSEARCH_PASSWORD: process.env.OPENSEARCH_PASSWORD || "",
         OPENSEARCH_INDEX_NAME: process.env.OPENSEARCH_INDEX_NAME || "documents",
 
         // Langflow
-        LANGFLOW_URL: process.env.LANGFLOW_URL || "http://localhost:7860",
+        LANGFLOW_URL: process.env.LANGFLOW_URL || "http://localhost:10203",
         LANGFLOW_AUTO_LOGIN: process.env.LANGFLOW_AUTO_LOGIN || "True",
         LANGFLOW_SUPERUSER: process.env.LANGFLOW_SUPERUSER || "",
         LANGFLOW_SUPERUSER_PASSWORD: process.env.LANGFLOW_SUPERUSER_PASSWORD || "",
@@ -85,7 +85,7 @@ export default defineConfig({
       reuseExistingServer: !process.env.CI,
       env: {
         PORT: String(PORT),
-        VITE_PROXY_TARGET: process.env.VITE_PROXY_TARGET || "http://127.0.0.1:8000",
+        VITE_PROXY_TARGET: process.env.VITE_PROXY_TARGET || "http://127.0.0.1:10204",
       }
     }
   ],

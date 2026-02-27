@@ -59,7 +59,7 @@ define test_jwt_opensearch
 	    -o "$$RESPONSE_FILE" \
 	    -H "Authorization: Bearer $$TEST_TOKEN" \
 	    -H "Content-Type: application/json" \
-	    https://localhost:9200/documents/_search \
+	    https://localhost:10205/documents/_search \
 	    -d '{"query":{"match_all":{}}}' \
 	    || { echo "$(RED)curl command failed (network error or HTTP 4xx/5xx)$(NC)"; cat "$$RESPONSE_FILE" 2>/dev/null | head -c 400; rm -f "$$RESPONSE_FILE"; exit 1; }; \
 	echo "$(GREEN)Success - OpenSearch accepted JWT$(NC)"; \
@@ -241,7 +241,7 @@ help_test: ## Show testing commands
 	@echo ''
 	@echo "$(PURPLE)SDK Tests:$(NC)"
 	@echo "  $(PURPLE)make test-sdk$(NC)        - Run SDK integration tests"
-	@echo "                         (requires running OpenRAG at localhost:3000)"
+	@echo "                         (requires running OpenRAG at localhost:10200)"
 	@echo ''
 	@echo "$(PURPLE)Diagnostic Tests:$(NC)"
 	@echo "  $(PURPLE)make test-os-jwt$(NC)     - Test JWT authentication against OpenSearch"
@@ -321,29 +321,29 @@ dev: ## Start full stack with GPU support
 	$(COMPOSE_CMD) -f docker-compose.yml -f docker-compose.gpu.yml up -d
 	@echo "$(PURPLE)Services started!$(NC)"
 	@echo "   $(CYAN)Backend:$(NC)    http://openrag-backend"
-	@echo "   $(CYAN)Frontend:$(NC)   http://localhost:3000"
-	@echo "   $(CYAN)Langflow:$(NC)   http://localhost:7860"
-	@echo "   $(CYAN)OpenSearch:$(NC) http://localhost:9200"
-	@echo "   $(CYAN)Dashboards:$(NC) http://localhost:5601"
+	@echo "   $(CYAN)Frontend:$(NC)   http://localhost:10200"
+	@echo "   $(CYAN)Langflow:$(NC)   http://localhost:10203"
+	@echo "   $(CYAN)OpenSearch:$(NC) http://localhost:10205"
+	@echo "   $(CYAN)Dashboards:$(NC) http://localhost:10202"
 
 dev-cpu: ## Start full stack with CPU only
 	@echo "$(YELLOW)Starting OpenRAG with CPU only...$(NC)"
 	$(COMPOSE_CMD) up -d
 	@echo "$(PURPLE)Services started!$(NC)"
 	@echo "   $(CYAN)Backend:$(NC)    http://openrag-backend"
-	@echo "   $(CYAN)Frontend:$(NC)   http://localhost:3000"
-	@echo "   $(CYAN)Langflow:$(NC)   http://localhost:7860"
-	@echo "   $(CYAN)OpenSearch:$(NC) http://localhost:9200"
-	@echo "   $(CYAN)Dashboards:$(NC) http://localhost:5601"
+	@echo "   $(CYAN)Frontend:$(NC)   http://localhost:10200"
+	@echo "   $(CYAN)Langflow:$(NC)   http://localhost:10203"
+	@echo "   $(CYAN)OpenSearch:$(NC) http://localhost:10205"
+	@echo "   $(CYAN)Dashboards:$(NC) http://localhost:10202"
 
 dev-local: ## Start infrastructure for local development
 	@echo "$(YELLOW)Starting infrastructure only (for local development)...$(NC)"
 	$(COMPOSE_CMD) -f docker-compose.yml -f docker-compose.gpu.yml up -d opensearch openrag-backend dashboards langflow
 	@echo "$(PURPLE)Infrastructure started!$(NC)"
 	@echo "   $(CYAN)Backend:$(NC)    http://openrag-backend"
-	@echo "   $(CYAN)Langflow:$(NC)   http://localhost:7860"
-	@echo "   $(CYAN)OpenSearch:$(NC) http://localhost:9200"
-	@echo "   $(CYAN)Dashboards:$(NC) http://localhost:5601"
+	@echo "   $(CYAN)Langflow:$(NC)   http://localhost:10203"
+	@echo "   $(CYAN)OpenSearch:$(NC) http://localhost:10205"
+	@echo "   $(CYAN)Dashboards:$(NC) http://localhost:10202"
 	@echo ""
 	@echo "$(YELLOW)Now run 'make backend' and 'make frontend' in separate terminals$(NC)"
 
@@ -352,9 +352,9 @@ dev-local-cpu: ## Start infrastructure for local development, with CPU only
 	$(COMPOSE_CMD) up -d opensearch openrag-backend dashboards langflow
 	@echo "$(PURPLE)Infrastructure started!$(NC)"
 	@echo "   $(CYAN)Backend:$(NC)    http://openrag-backend"
-	@echo "   $(CYAN)Langflow:$(NC)   http://localhost:7860"
-	@echo "   $(CYAN)OpenSearch:$(NC) http://localhost:9200"
-	@echo "   $(CYAN)Dashboards:$(NC) http://localhost:5601"
+	@echo "   $(CYAN)Langflow:$(NC)   http://localhost:10203"
+	@echo "   $(CYAN)OpenSearch:$(NC) http://localhost:10205"
+	@echo "   $(CYAN)Dashboards:$(NC) http://localhost:10202"
 	@echo ""
 	@echo "$(YELLOW)Now run 'make backend' and 'make frontend' in separate terminals$(NC)"
 
@@ -375,10 +375,10 @@ dev-branch: ## Build & run full stack with custom Langflow branch
 	GIT_BRANCH=$(BRANCH) GIT_REPO=$(REPO) $(COMPOSE_CMD) -f docker-compose.yml -f docker-compose.gpu.yml -f docker-compose.dev.yml up -d
 	@echo ""
 	@echo "$(PURPLE)Dev environment started!$(NC)"
-	@echo "   $(CYAN)Langflow ($(BRANCH)):$(NC) http://localhost:7860"
-	@echo "   $(CYAN)Frontend:$(NC)              http://localhost:3000"
-	@echo "   $(CYAN)OpenSearch:$(NC)            http://localhost:9200"
-	@echo "   $(CYAN)Dashboards:$(NC)            http://localhost:5601"
+	@echo "   $(CYAN)Langflow ($(BRANCH)):$(NC) http://localhost:10203"
+	@echo "   $(CYAN)Frontend:$(NC)              http://localhost:10200"
+	@echo "   $(CYAN)OpenSearch:$(NC)            http://localhost:10205"
+	@echo "   $(CYAN)Dashboards:$(NC)            http://localhost:10202"
 
 dev-branch-cpu: ## Build & run full stack with custom Langflow branch and CPU only mode
 	@echo "$(YELLOW)Building Langflow from branch: $(BRANCH)$(NC)"
@@ -391,10 +391,10 @@ dev-branch-cpu: ## Build & run full stack with custom Langflow branch and CPU on
 	GIT_BRANCH=$(BRANCH) GIT_REPO=$(REPO) $(COMPOSE_CMD) -f docker-compose.yml -f docker-compose.dev.yml up -d
 	@echo ""
 	@echo "$(PURPLE)Dev environment started!$(NC)"
-	@echo "   $(CYAN)Langflow ($(BRANCH)):$(NC) http://localhost:7860"
-	@echo "   $(CYAN)Frontend:$(NC)              http://localhost:3000"
-	@echo "   $(CYAN)OpenSearch:$(NC)            http://localhost:9200"
-	@echo "   $(CYAN)Dashboards:$(NC)            http://localhost:5601"
+	@echo "   $(CYAN)Langflow ($(BRANCH)):$(NC) http://localhost:10203"
+	@echo "   $(CYAN)Frontend:$(NC)              http://localhost:10200"
+	@echo "   $(CYAN)OpenSearch:$(NC)            http://localhost:10205"
+	@echo "   $(CYAN)Dashboards:$(NC)            http://localhost:10202"
 
 build-langflow-dev: ## Build only the Langflow dev image (no cache)
 	@echo "$(YELLOW)Building Langflow dev image from branch: $(BRANCH)$(NC)"
@@ -649,7 +649,7 @@ test-ci: ## Start infra, run integration + SDK tests, tear down (uses DockerHub 
 	echo "$(CYAN)Architecture: $$(uname -m), Platform: $$(uname -s)$(NC)"; \
 	echo "$(YELLOW)Starting docling-serve...$(NC)"; \
 	DOCLING_START_FAILED=0; \
-	DOCLING_START_OUTPUT=$$(uv run python scripts/docling_ctl.py start --port 5001 --timeout 180 2>&1) || DOCLING_START_FAILED=1; \
+	DOCLING_START_OUTPUT=$$(uv run python scripts/docling_ctl.py start --port 10201 --timeout 180 2>&1) || DOCLING_START_FAILED=1; \
 	echo "$$DOCLING_START_OUTPUT"; \
 	if [ "$$DOCLING_START_FAILED" = "1" ]; then \
 		echo "$(RED)ERROR: docling_ctl.py start failed. Output above.$(NC)"; \
@@ -659,8 +659,8 @@ test-ci: ## Start infra, run integration + SDK tests, tear down (uses DockerHub 
 	fi; \
 	DOCLING_ENDPOINT=$$(echo "$$DOCLING_START_OUTPUT" | grep "Endpoint:" | awk '{print $$2}'); \
 	if [ -z "$$DOCLING_ENDPOINT" ]; then \
-		echo "$(RED)WARNING: docling-serve did not report an endpoint. Defaulting to http://localhost:5001$(NC)"; \
-		DOCLING_ENDPOINT="http://localhost:5001"; \
+		echo "$(RED)WARNING: docling-serve did not report an endpoint. Defaulting to http://localhost:10201$(NC)"; \
+		DOCLING_ENDPOINT="http://localhost:10201"; \
 	fi; \
 	echo "$(PURPLE)Docling-serve started at $$DOCLING_ENDPOINT$(NC)"; \
 	echo "$(YELLOW)Docling-serve status check:$(NC)"; \
@@ -679,7 +679,7 @@ test-ci: ## Start infra, run integration + SDK tests, tear down (uses DockerHub 
 	done; \
 	echo "$(YELLOW)Verifying OIDC authenticator is active in OpenSearch...$(NC)"; \
 	for i in $$(seq 1 30); do \
-		AUTHC_CONFIG=$$(curl -k -s -u admin:$${OPENSEARCH_PASSWORD} https://localhost:9200/_opendistro/_security/api/securityconfig 2>/dev/null || true); \
+		AUTHC_CONFIG=$$(curl -k -s -u admin:$${OPENSEARCH_PASSWORD} https://localhost:10205/_opendistro/_security/api/securityconfig 2>/dev/null || true); \
 		if echo "$$AUTHC_CONFIG" | grep -q "openid_auth_domain"; then \
 			echo "$(PURPLE)OIDC authenticator configured$(NC)"; \
 			echo "$$AUTHC_CONFIG" | grep -A 5 "openid_auth_domain"; \
@@ -694,7 +694,7 @@ test-ci: ## Start infra, run integration + SDK tests, tear down (uses DockerHub 
 	done; \
 	echo "$(YELLOW)Waiting for Langflow...$(NC)"; \
 	for i in $$(seq 1 60); do \
-		curl -s http://localhost:7860/ >/dev/null 2>&1 && break || sleep 2; \
+		curl -s http://localhost:10203/ >/dev/null 2>&1 && break || sleep 2; \
 	done; \
 	echo "$(YELLOW)Waiting for docling-serve at $$DOCLING_ENDPOINT...$(NC)"; \
 	for i in $$(seq 1 60); do \
@@ -713,25 +713,25 @@ test-ci: ## Start infra, run integration + SDK tests, tear down (uses DockerHub 
 	LOG_LEVEL=$${LOG_LEVEL:-DEBUG} \
 	GOOGLE_OAUTH_CLIENT_ID="" \
 	GOOGLE_OAUTH_CLIENT_SECRET="" \
-	OPENSEARCH_HOST=localhost OPENSEARCH_PORT=9200 \
+	OPENSEARCH_HOST=localhost OPENSEARCH_PORT=10205 \
 	OPENSEARCH_USERNAME=admin OPENSEARCH_PASSWORD=$${OPENSEARCH_PASSWORD} \
 	DISABLE_STARTUP_INGEST=$${DISABLE_STARTUP_INGEST:-true} \
 	uv run pytest tests/integration -vv -s -o log_cli=true --log-cli-level=DEBUG; \
 	TEST_RESULT=$$?; \
 	echo ""; \
-	echo "$(YELLOW)Waiting for frontend at http://localhost:3000...$(NC)"; \
+	echo "$(YELLOW)Waiting for frontend at http://localhost:10200...$(NC)"; \
 	for i in $$(seq 1 60); do \
-		curl -s http://localhost:3000/ >/dev/null 2>&1 && break || sleep 2; \
+		curl -s http://localhost:10200/ >/dev/null 2>&1 && break || sleep 2; \
 	done; \
 	echo "$(PURPLE)Running Python SDK integration tests$(NC)"; \
 	cd sdks/python && \
 	uv sync --extra dev && \
-	OPENRAG_URL=http://localhost:3000 uv run pytest tests/test_integration.py -vv -s || TEST_RESULT=1; \
+	OPENRAG_URL=http://localhost:10200 uv run pytest tests/test_integration.py -vv -s || TEST_RESULT=1; \
 	cd ../..; \
 	echo "$(PURPLE)Running TypeScript SDK integration tests$(NC)"; \
 	cd sdks/typescript && \
 	npm install && npm run build && \
-	OPENRAG_URL=http://localhost:3000 npm test || TEST_RESULT=1; \
+	OPENRAG_URL=http://localhost:10200 npm test || TEST_RESULT=1; \
 	cd ../..; \
 	echo "$(CYAN)=================================$(NC)"; \
 	echo ""; \
@@ -765,7 +765,7 @@ test-ci-local: ## Same as test-ci but builds all images locally
 	OPENSEARCH_HOST=opensearch $(COMPOSE_CMD) up -d opensearch dashboards langflow openrag-backend openrag-frontend; \
 	echo "$(YELLOW)Starting docling-serve...$(NC)"; \
 	DOCLING_START_FAILED=0; \
-	DOCLING_START_OUTPUT=$$(uv run python scripts/docling_ctl.py start --port 5001 --timeout 180 2>&1) || DOCLING_START_FAILED=1; \
+	DOCLING_START_OUTPUT=$$(uv run python scripts/docling_ctl.py start --port 10201 --timeout 180 2>&1) || DOCLING_START_FAILED=1; \
 	echo "$$DOCLING_START_OUTPUT"; \
 	if [ "$$DOCLING_START_FAILED" = "1" ]; then \
 		echo "$(RED)ERROR: docling_ctl.py start failed. Output above.$(NC)"; \
@@ -775,8 +775,8 @@ test-ci-local: ## Same as test-ci but builds all images locally
 	fi; \
 	DOCLING_ENDPOINT=$$(echo "$$DOCLING_START_OUTPUT" | grep "Endpoint:" | awk '{print $$2}'); \
 	if [ -z "$$DOCLING_ENDPOINT" ]; then \
-		echo "$(RED)WARNING: docling-serve did not report an endpoint. Defaulting to http://localhost:5001$(NC)"; \
-		DOCLING_ENDPOINT="http://localhost:5001"; \
+		echo "$(RED)WARNING: docling-serve did not report an endpoint. Defaulting to http://localhost:10201$(NC)"; \
+		DOCLING_ENDPOINT="http://localhost:10201"; \
 	fi; \
 	echo "$(PURPLE)Docling-serve started at $$DOCLING_ENDPOINT$(NC)"; \
 	echo "$(YELLOW)Docling-serve status check:$(NC)"; \
@@ -795,7 +795,7 @@ test-ci-local: ## Same as test-ci but builds all images locally
 	done; \
 	echo "$(YELLOW)Verifying OIDC authenticator is active in OpenSearch...$(NC)"; \
 	for i in $$(seq 1 30); do \
-		AUTHC_CONFIG=$$(curl -k -s -u admin:$${OPENSEARCH_PASSWORD} https://localhost:9200/_opendistro/_security/api/securityconfig 2>/dev/null || true); \
+		AUTHC_CONFIG=$$(curl -k -s -u admin:$${OPENSEARCH_PASSWORD} https://localhost:10205/_opendistro/_security/api/securityconfig 2>/dev/null || true); \
 		if echo "$$AUTHC_CONFIG" | grep -q "openid_auth_domain"; then \
 			echo "$(PURPLE)OIDC authenticator configured$(NC)"; \
 			echo "$$AUTHC_CONFIG" | grep -A 5 "openid_auth_domain"; \
@@ -810,7 +810,7 @@ test-ci-local: ## Same as test-ci but builds all images locally
 	done; \
 	echo "$(YELLOW)Waiting for Langflow...$(NC)"; \
 	for i in $$(seq 1 60); do \
-		curl -s http://localhost:7860/ >/dev/null 2>&1 && break || sleep 2; \
+		curl -s http://localhost:10203/ >/dev/null 2>&1 && break || sleep 2; \
 	done; \
 	echo "$(YELLOW)Waiting for docling-serve at $$DOCLING_ENDPOINT...$(NC)"; \
 	for i in $$(seq 1 60); do \
@@ -829,25 +829,25 @@ test-ci-local: ## Same as test-ci but builds all images locally
 	LOG_LEVEL=$${LOG_LEVEL:-DEBUG} \
 	GOOGLE_OAUTH_CLIENT_ID="" \
 	GOOGLE_OAUTH_CLIENT_SECRET="" \
-	OPENSEARCH_HOST=localhost OPENSEARCH_PORT=9200 \
+	OPENSEARCH_HOST=localhost OPENSEARCH_PORT=10205 \
 	OPENSEARCH_USERNAME=admin OPENSEARCH_PASSWORD=$${OPENSEARCH_PASSWORD} \
 	DISABLE_STARTUP_INGEST=$${DISABLE_STARTUP_INGEST:-true} \
 	uv run pytest tests/integration -vv -s -o log_cli=true --log-cli-level=DEBUG; \
 	TEST_RESULT=$$?; \
 	echo ""; \
-	echo "$(YELLOW)Waiting for frontend at http://localhost:3000...$(NC)"; \
+	echo "$(YELLOW)Waiting for frontend at http://localhost:10200...$(NC)"; \
 	for i in $$(seq 1 60); do \
-		curl -s http://localhost:3000/ >/dev/null 2>&1 && break || sleep 2; \
+		curl -s http://localhost:10200/ >/dev/null 2>&1 && break || sleep 2; \
 	done; \
 	echo "$(PURPLE)Running Python SDK integration tests$(NC)"; \
 	cd sdks/python && \
 	uv sync --extra dev && \
-	OPENRAG_URL=http://localhost:3000 uv run pytest tests/test_integration.py -vv -s || TEST_RESULT=1; \
+	OPENRAG_URL=http://localhost:10200 uv run pytest tests/test_integration.py -vv -s || TEST_RESULT=1; \
 	cd ../..; \
 	echo "$(PURPLE)Running TypeScript SDK integration tests$(NC)"; \
 	cd sdks/typescript && \
 	npm install && npm run build && \
-	OPENRAG_URL=http://localhost:3000 npm test || TEST_RESULT=1; \
+	OPENRAG_URL=http://localhost:10200 npm test || TEST_RESULT=1; \
 	cd ../..; \
 	echo "$(CYAN)=================================$(NC)"; \
 	echo ""; \
@@ -870,15 +870,15 @@ test-ci-local: ## Same as test-ci but builds all images locally
 test-os-jwt: ## Test JWT authentication against OpenSearch
 	@$(call test_jwt_opensearch)
 
-test-sdk: ## Run SDK integration tests (requires running OpenRAG at localhost:3000)
+test-sdk: ## Run SDK integration tests (requires running OpenRAG at localhost:10200)
 	@echo "$(YELLOW)Running SDK integration tests...$(NC)"
-	@echo "$(CYAN)Make sure OpenRAG is running at localhost:3000 (make dev)$(NC)"
+	@echo "$(CYAN)Make sure OpenRAG is running at localhost:10200 (make dev)$(NC)"
 	@echo ""
 	@echo "$(PURPLE)Running Python SDK tests...$(NC)"
-	cd sdks/python && uv sync --extra dev && OPENRAG_URL=http://localhost:3000 uv run pytest tests/test_integration.py -vv -s
+	cd sdks/python && uv sync --extra dev && OPENRAG_URL=http://localhost:10200 uv run pytest tests/test_integration.py -vv -s
 	@echo ""
 	@echo "$(PURPLE)Running TypeScript SDK tests...$(NC)"
-	cd sdks/typescript && npm install && npm run build && OPENRAG_URL=http://localhost:3000 npm test
+	cd sdks/typescript && npm install && npm run build && OPENRAG_URL=http://localhost:10200 npm test
 	@echo "$(PURPLE)SDK tests complete.$(NC)"
 
 lint: ## Run linting checks
@@ -896,9 +896,9 @@ status: ## Show container status
 
 health: ## Check health of all services
 	@echo "$(PURPLE)Health check:$(NC)"
-	@echo "$(CYAN)Backend:$(NC)    $$(curl -s http://localhost:8000/health 2>/dev/null || echo '$(RED)Not responding$(NC)')"
-	@echo "$(CYAN)Langflow:$(NC)   $$(curl -s http://localhost:7860/health 2>/dev/null || echo '$(RED)Not responding$(NC)')"
-	@echo "$(CYAN)OpenSearch:$(NC) $$(curl -s -k -u admin:$${OPENSEARCH_PASSWORD} https://localhost:9200 2>/dev/null | jq -r .tagline 2>/dev/null || echo '$(RED)Not responding$(NC)')"
+	@echo "$(CYAN)Backend:$(NC)    $$(curl -s http://localhost:10204/health 2>/dev/null || echo '$(RED)Not responding$(NC)')"
+	@echo "$(CYAN)Langflow:$(NC)   $$(curl -s http://localhost:10203/health 2>/dev/null || echo '$(RED)Not responding$(NC)')"
+	@echo "$(CYAN)OpenSearch:$(NC) $$(curl -s -k -u admin:$${OPENSEARCH_PASSWORD} https://localhost:10205 2>/dev/null | jq -r .tagline 2>/dev/null || echo '$(RED)Not responding$(NC)')"
 
 ######################
 # DATABASE OPERATIONS
@@ -906,8 +906,8 @@ health: ## Check health of all services
 
 db-reset: ## Reset OpenSearch indices
 	@echo "$(YELLOW)Resetting OpenSearch indices...$(NC)"
-	curl -X DELETE "http://localhost:9200/documents" -u admin:$${OPENSEARCH_PASSWORD} || true
-	curl -X DELETE "http://localhost:9200/knowledge_filters" -u admin:$${OPENSEARCH_PASSWORD} || true
+	curl -X DELETE "http://localhost:10205/documents" -u admin:$${OPENSEARCH_PASSWORD} || true
+	curl -X DELETE "http://localhost:10205/knowledge_filters" -u admin:$${OPENSEARCH_PASSWORD} || true
 	@echo "$(PURPLE)Indices reset. Restart backend to recreate.$(NC)"
 
 clear-os-data: ## Clear OpenSearch data directory
@@ -922,7 +922,7 @@ clear-os-data: ## Clear OpenSearch data directory
 flow-upload: ## Upload flow to Langflow
 	@echo "$(YELLOW)Uploading flow to Langflow...$(NC)"
 	@if [ -z "$(FLOW_FILE)" ]; then echo "$(RED)Usage: make flow-upload FLOW_FILE=path/to/flow.json$(NC)"; exit 1; fi
-	curl -X POST "http://localhost:7860/api/v1/flows" \
+	curl -X POST "http://localhost:10203/api/v1/flows" \
 		-H "Content-Type: application/json" \
 		-d @$(FLOW_FILE)
 	@echo "$(PURPLE)Flow uploaded.$(NC)"

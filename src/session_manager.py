@@ -181,10 +181,10 @@ class SessionManager:
     def create_jwt_token(self, user: User) -> str:
         """Create JWT token for an existing user"""
         # Use OpenSearch-compatible issuer for OIDC validation
-        oidc_issuer = "http://openrag-backend:8000"
+        oidc_issuer = "http://openrag-backend:10204"
         openrag_fqdn = os.getenv("OPENRAG_FQDN")
         if openrag_fqdn:
-            oidc_issuer = f"http://{openrag_fqdn}:8000"
+            oidc_issuer = f"http://{openrag_fqdn}:10204"
 
         # Create JWT token with OIDC-compliant claims
         now = datetime.utcnow()

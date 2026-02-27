@@ -29,7 +29,7 @@ global:
 
   docling:
     host: docling-serve.docling.svc.cluster.local
-    port: 5001
+    port: 10201
     scheme: "http"
 
   # Shared OAuth credentials (same across all tenants)
@@ -113,7 +113,7 @@ langflow:
   # Runtime settings
   deactivateTracing: true
   logLevel: "INFO"                        # DEBUG, INFO, WARNING, ERROR
-  doclingServeUrl: "http://host.docker.internal:5001"
+  doclingServeUrl: "http://host.docker.internal:10201"
   openragQueryFilter: "{}"
 
   # Langfuse Tracking
@@ -142,7 +142,7 @@ langflow:
   # Service configuration
   service:
     type: ClusterIP
-    port: 7860
+    port: 10203
 
 # ============================================================================
 # OpenRAG Backend Configuration
@@ -260,7 +260,7 @@ backend:
   # Service configuration
   service:
     type: ClusterIP
-    port: 8000
+    port: 10204
 
 # ============================================================================
 # OpenRAG Frontend Configuration
@@ -309,7 +309,7 @@ frontend:
   # Service configuration
   service:
     type: ClusterIP
-    port: 3000
+    port: 10200
 
 # ============================================================================
 # OpenSearch Dashboards Configuration (Optional)
@@ -345,7 +345,7 @@ dashboards:
   # Service configuration
   service:
     type: ClusterIP
-    port: 5601
+    port: 10202
 
 # ============================================================================
 # Ingress Configuration

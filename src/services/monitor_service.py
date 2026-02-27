@@ -11,7 +11,7 @@ logger = get_logger(__name__)
 class MonitorService:
     def __init__(self, session_manager=None, webhook_base_url: str = None):
         self.session_manager = session_manager
-        self.webhook_base_url = webhook_base_url or "http://openrag-backend:8000"
+        self.webhook_base_url = webhook_base_url or "http://openrag-backend:10204"
 
     async def create_knowledge_filter_monitor(
         self,

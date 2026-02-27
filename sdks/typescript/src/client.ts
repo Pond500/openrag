@@ -31,7 +31,7 @@ function getEnv(key: string): string | undefined {
 }
 
 class SettingsClient {
-  constructor(private client: OpenRAGClient) {}
+  constructor(private client: OpenRAGClient) { }
 
   /**
    * Get current OpenRAG configuration.
@@ -89,7 +89,7 @@ interface RequestOptions {
  * ```
  */
 export class OpenRAGClient {
-  private static readonly DEFAULT_BASE_URL = "http://localhost:3000";
+  private static readonly DEFAULT_BASE_URL = "http://localhost:10200";
 
   private readonly _apiKey: string;
   private readonly _baseUrl: string;

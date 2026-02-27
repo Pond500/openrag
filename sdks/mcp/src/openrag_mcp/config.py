@@ -41,7 +41,7 @@ class Config:
     """Configuration loaded from environment variables."""
 
     def __init__(self):
-        self.openrag_url = os.environ.get("OPENRAG_URL", "http://localhost:3000")
+        self.openrag_url = os.environ.get("OPENRAG_URL", "http://localhost:10200")
         self.api_key = os.environ.get("OPENRAG_API_KEY")
 
         if not self.api_key:

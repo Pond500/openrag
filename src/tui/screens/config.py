@@ -345,7 +345,7 @@ class ConfigScreen(Screen):
             Text(field.helper_text, style="dim"),
             classes="helper-text",
         )
-        frontend_port = os.getenv("FRONTEND_PORT", "3000")
+        frontend_port = os.getenv("FRONTEND_PORT", "10200")
         yield Static(
             Text(
                 f"Redirect URI: http://localhost:{frontend_port}/auth/callback (or your domain)",
@@ -370,7 +370,7 @@ class ConfigScreen(Screen):
             Text(field.helper_text, style="dim"),
             classes="helper-text",
         )
-        frontend_port = os.getenv("FRONTEND_PORT", "3000")
+        frontend_port = os.getenv("FRONTEND_PORT", "10200")
         yield Static(
             Text(
                 f"Redirect URI: http://localhost:{frontend_port}/auth/callback (or your domain)",

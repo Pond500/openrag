@@ -989,7 +989,7 @@ if __name__ == "__main__":
         app,
         workers=1,
         host="0.0.0.0",
-        port=8000,
+        port=10204,
         reload=False,  # Disable reload since we're running from main
         access_log=access_log,
     )

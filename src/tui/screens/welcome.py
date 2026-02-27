@@ -636,8 +636,8 @@ class WelcomeScreen(Screen):
         """Open the OpenRAG app in the default browser."""
         import webbrowser
         try:
-            # Get the frontend port from environment variable, defaulting to 3000
-            frontend_port = os.getenv("FRONTEND_PORT", "3000")
+            # Get the frontend port from environment variable, defaulting to 10200
+            frontend_port = os.getenv("FRONTEND_PORT", "10200")
             webbrowser.open(f"http://localhost:{frontend_port}")
             self.notify("Opening OpenRAG app in browser...", severity="information")
         except Exception as e:

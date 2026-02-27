@@ -20,7 +20,7 @@ async def oidc_discovery(
     """OIDC discovery endpoint"""
     openrag_fqdn = os.getenv("OPENRAG_FQDN")
     if openrag_fqdn:
-        base_url = f"http://{openrag_fqdn}:8000"
+        base_url = f"http://{openrag_fqdn}:10204"
     else:
         base_url = str(request.base_url).rstrip("/")
 

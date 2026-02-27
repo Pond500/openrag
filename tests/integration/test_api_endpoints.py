@@ -63,7 +63,7 @@ async def wait_for_service_ready(client: httpx.AsyncClient, timeout_s: float = 3
     print(f"[DEBUG] JWT claims: iss={decoded.get('iss')}, sub={decoded.get('sub')}, aud={decoded.get('aud')}, roles={decoded.get('roles')}")
 
     # Test OpenSearch JWT auth directly
-    opensearch_url = f"https://{os.getenv('OPENSEARCH_HOST', 'localhost')}:{os.getenv('OPENSEARCH_PORT', '9200')}"
+    opensearch_url = f"https://{os.getenv('OPENSEARCH_HOST', 'localhost')}:{os.getenv('OPENSEARCH_PORT', '10205')}"
     print(f"[DEBUG] Testing JWT auth directly against: {opensearch_url}/documents/_search")
     async with httpx.AsyncClient(verify=False) as os_client:
         r_os = await os_client.post(

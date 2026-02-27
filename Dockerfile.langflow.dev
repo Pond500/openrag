@@ -50,7 +50,7 @@ WORKDIR /app
 RUN uv sync --frozen --no-dev --no-editable --extra postgresql
 
 # Expose ports
-EXPOSE 7860
+EXPOSE 10203
 
 # Start the backend server
-CMD ["uv", "run", "langflow", "run", "--host", "0.0.0.0", "--port", "7860"]
+CMD ["uv", "run", "langflow", "run", "--host", "0.0.0.0", "--port", "10203"]

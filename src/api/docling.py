@@ -85,7 +85,7 @@ if _docling_url_override:
     logger.info("Using DOCLING_SERVE_URL override: %s", DOCLING_SERVICE_URL)
 else:
     HOST_IP = determine_docling_host()
-    DOCLING_SERVICE_URL = f"http://{HOST_IP}:5001"
+    DOCLING_SERVICE_URL = f"http://{HOST_IP}:10201"
 
 
 async def health(request: Request) -> JSONResponse:

@@ -178,7 +178,7 @@ def _existing_config_menu(
         elif action == "stop":
             _stop_services_cli(container_manager, docling_manager)
         elif action == "open":
-            frontend_url = f"http://localhost:{os.getenv('FRONTEND_PORT', '3000')}"
+            frontend_url = f"http://localhost:{os.getenv('FRONTEND_PORT', '10200')}"
             console.print(f"Opening {frontend_url} ...")
             try:
                 webbrowser.open(frontend_url)
@@ -230,7 +230,7 @@ def _setup_walkthrough(
         _start_services_cli(container_manager, docling_manager)
 
         console.print()
-        frontend_url = f"http://localhost:{os.getenv('FRONTEND_PORT', '3000')}"
+        frontend_url = f"http://localhost:{os.getenv('FRONTEND_PORT', '10200')}"
         console.print(f"[bold green]OpenRAG is running at {frontend_url}[/bold green]")
         try:
             webbrowser.open(frontend_url)

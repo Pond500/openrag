@@ -131,7 +131,7 @@ ENV JAVA_HOME=$OPENSEARCH_HOME/jdk
 ENV PATH=$PATH:$JAVA_HOME/bin:$OPENSEARCH_HOME/bin
 
 # Expose ports
-EXPOSE 9200 9300 9600 9650
+EXPOSE 10205 10207 10206 10208
 
 ENTRYPOINT ["./opensearch-docker-entrypoint.sh"]
 CMD ["opensearch"]

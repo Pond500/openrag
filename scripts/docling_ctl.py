@@ -13,7 +13,7 @@ from tui.managers.docling_manager import DoclingManager
 
 
 async def start_docling(
-    port: int = 5001,
+    port: int = 10201,
     host: str = None,
     enable_ui: bool = False,
     workers: int | None = None,
@@ -87,7 +87,7 @@ async def main():
         "command", choices=["start", "stop", "status"], help="Command to run"
     )
     parser.add_argument(
-        "--port", type=int, default=5001, help="Port to run on (default: 5001)"
+        "--port", type=int, default=10201, help="Port to run on (default: 10201)"
     )
     parser.add_argument(
         "--host",

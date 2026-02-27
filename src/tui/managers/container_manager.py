@@ -254,13 +254,13 @@ class ContainerManager:
                     # Extract port mappings
                     if in_ports_section and current_service:
                         host_port = None
-                        # Match env var patterns like: - "${FRONTEND_PORT:-3000}:3000"
+                        # Match env var patterns like: - "${FRONTEND_PORT:-10200}:3000"
                         env_match = re.search(r'\$\{(\w+):-(\d+)\}:\d+', line)
                         if env_match:
                             var_name, default_port = env_match.group(1), env_match.group(2)
                             host_port = int(os.getenv(var_name, default_port))
                         else:
-                            # Match literal patterns like: - "3000:3000", - 9200:9200
+                            # Match literal patterns like: - "10200:3000", - 10205:9200
                             port_match = re.search(r'["\']?(\d+):\d+["\']?', line)
                             if port_match:
                                 host_port = int(port_match.group(1))

@@ -645,7 +645,7 @@ class EnvManager:
             (
                 "langflow_public_url",
                 "Langflow Public URL (optional)",
-                "http://localhost:7860",
+                "http://localhost:10203",
                 False,
             ),
         ]

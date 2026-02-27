@@ -26,8 +26,8 @@ services:
         wait
       "
     ports:
-      - "9200:9200"
-      - "9600:9600"
+      - "10205:9200"
+      - "10206:9600"
     volumes:
       - ${OPENSEARCH_DATA_PATH:-./opensearch-data}:/usr/share/opensearch/data:U,z
 
@@ -41,7 +41,7 @@ services:
       OPENSEARCH_USERNAME: "${OPENSEARCH_USERNAME:-admin}"
       OPENSEARCH_PASSWORD: ${OPENSEARCH_PASSWORD}
     ports:
-      - "5601:5601"
+      - "10202:5601"
 
   openrag-backend:
     image: langflowai/openrag-backend:${OPENRAG_VERSION:-latest}
@@ -114,7 +114,7 @@ services:
     environment:
       - OPENRAG_BACKEND_HOST=openrag-backend
     ports:
-      - "${FRONTEND_PORT:-3000}:3000"
+      - "${FRONTEND_PORT:-10200}:3000"
 
   langflow:
     volumes:
@@ -125,7 +125,7 @@ services:
       dockerfile: Dockerfile.langflow
     container_name: langflow
     ports:
-      - "${LANGFLOW_PORT:-7860}:7860"
+      - "${LANGFLOW_PORT:-10203}:7860"
     environment:
       - LANGFUSE_SECRET_KEY=${LANGFUSE_SECRET_KEY:-}
       - LANGFUSE_PUBLIC_KEY=${LANGFUSE_PUBLIC_KEY:-}
@@ -155,7 +155,7 @@ services:
       - OPENSEARCH_PORT=${OPENSEARCH_PORT:-9200}
       - OPENSEARCH_URL=https://${OPENSEARCH_HOST:-opensearch}:${OPENSEARCH_PORT:-9200}
       - OPENSEARCH_INDEX_NAME=${OPENSEARCH_INDEX_NAME:-documents}
-      - DOCLING_SERVE_URL=${DOCLING_SERVE_URL:-http://host.docker.internal:5001}
+      - DOCLING_SERVE_URL=${DOCLING_SERVE_URL:-http://host.docker.internal:10201}
       - FILENAME=None
       - MIMETYPE=None
       - FILESIZE=0

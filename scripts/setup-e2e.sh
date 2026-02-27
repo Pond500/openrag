@@ -56,7 +56,7 @@ make dev-local-cpu ENV_FILE=$E2E_ENV
 echo "Waiting for OpenSearch..."
 TIMEOUT=300
 ELAPSED=0
-until curl -s -k https://localhost:9200 >/dev/null; do
+until curl -s -k https://localhost:10205 >/dev/null; do
     sleep 5
     ELAPSED=$((ELAPSED + 5))
     if [ $ELAPSED -ge $TIMEOUT ]; then
@@ -68,7 +68,7 @@ done
 
 echo "Waiting for Langflow..."
 ELAPSED=0
-until curl -s http://localhost:7860/health >/dev/null; do
+until curl -s http://localhost:10203/health >/dev/null; do
     sleep 5
     ELAPSED=$((ELAPSED + 5))
     if [ $ELAPSED -ge $TIMEOUT ]; then

@@ -463,12 +463,12 @@ function KnowledgeSourcesPage() {
 
 		const derivedFromWindow =
 			typeof window !== "undefined"
-				? `${window.location.protocol}//${window.location.hostname}:7860`
+				? `${window.location.protocol}//${window.location.hostname}:10203`
 				: "";
 		const base = (
 			settings.langflow_public_url ||
 			derivedFromWindow ||
-			"http://localhost:7860"
+			"http://localhost:10203"
 		).replace(/\/$/, "");
 		const computed = targetFlowId ? `${base}/flow/${targetFlowId}` : base;
 

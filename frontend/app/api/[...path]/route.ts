@@ -40,9 +40,9 @@ async function proxyRequest(request: NextRequest, params: { path: string[] }) {
   const backendSSL = process.env.OPENRAG_BACKEND_SSL || false;
   const path = params.path.join("/");
   const searchParams = request.nextUrl.searchParams.toString();
-  let backendUrl = `http://${backendHost}:8000/${path}${searchParams ? `?${searchParams}` : ""}`;
+  let backendUrl = `http://${backendHost}:10204/${path}${searchParams ? `?${searchParams}` : ""}`;
   if (backendSSL) {
-    backendUrl = `https://${backendHost}:8000/${path}${searchParams ? `?${searchParams}` : ""}`;
+    backendUrl = `https://${backendHost}:10204/${path}${searchParams ? `?${searchParams}` : ""}`;
   }
 
   try {

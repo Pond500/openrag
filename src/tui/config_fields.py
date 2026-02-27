@@ -93,7 +93,7 @@ CONFIG_SECTIONS: list[ConfigSection] = [
         ),
         ConfigField(
             "langflow_public_url", "LANGFLOW_PUBLIC_URL", "Public URL",
-            placeholder="http://localhost:7860",
+            placeholder="http://localhost:10203",
             helper_text="External URL for Langflow access",
             advanced=True,
         ),

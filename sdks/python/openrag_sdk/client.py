@@ -110,7 +110,7 @@ class OpenRAGClient:
             await client.close()
     """
 
-    DEFAULT_BASE_URL = "http://localhost:3000"
+    DEFAULT_BASE_URL = "http://localhost:10200"
 
     def __init__(
         self,

@@ -14,7 +14,7 @@ COPY frontend/ ./
 RUN npm run build 
 
 # Expose frontend port
-EXPOSE 3000
+EXPOSE 10200
 
 # Start frontend in foreground
 CMD ["npm", "start"]
